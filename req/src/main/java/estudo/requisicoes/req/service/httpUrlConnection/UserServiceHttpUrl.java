@@ -13,7 +13,7 @@ import tools.jackson.core.type.TypeReference;
 
 @Service
 @RequiredArgsConstructor
-public class UserResponseHttpUrl {
+public class UserServiceHttpUrl {
     private final HttpUrlConnectionExemplo httpUrlConnectionExemplo;
     private final JsonMapper jsonMapper;
 

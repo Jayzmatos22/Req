@@ -3,6 +3,7 @@ package estudo.requisicoes.req.service.httpExchange;
 import estudo.requisicoes.req.clientes.HttpExchangeExemplo;
 import estudo.requisicoes.req.dtos.UserDTO;
 import estudo.requisicoes.req.exception.EmailNotFoundException;
+import estudo.requisicoes.req.exception.PageNotFoundException;
 import estudo.requisicoes.req.exception.UserNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,12 @@ public class UserServiceExchange {
     }
 
     public List<UserDTO> listUsers(int page, int limit) {
-        return api.getListUsers(page, limit);
+        List<UserDTO> response = api.getListUsers(page, limit);
+        if (response.isEmpty()){
+            throw new PageNotFoundException(page, limit);
+        }
+
+        return response;
     }
 
     public UserDTO findByEmail(String email) {

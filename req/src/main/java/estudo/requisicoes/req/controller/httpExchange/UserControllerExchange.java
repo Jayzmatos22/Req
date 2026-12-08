@@ -27,7 +27,7 @@ public class UserControllerExchange {
         return ResponseEntity.ok(userServiceExchange.listUsers(page, limit));
     }
 
-    @GetMapping("/{email}")
+    @GetMapping("/search")
     public ResponseEntity<UserDTO> findByEmail(@RequestParam("email") String email) {
         return ResponseEntity.ok(userServiceExchange.findByEmail(email));
     }

@@ -1,7 +1,7 @@
 package estudo.requisicoes.req.controller.restClient;
 
 import estudo.requisicoes.req.dtos.UserDTO;
-import estudo.requisicoes.req.service.restClient.UserService;
+import estudo.requisicoes.req.service.restClient.UserServiceHttp;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,9 +11,9 @@ import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/restClient/users")
 public class UserController {
-    private final UserService userService;
+    private final UserServiceHttp userService;
 
     @GetMapping
     public ResponseEntity<List<UserDTO>> findAll(@RequestParam(defaultValue = "1") int page,
